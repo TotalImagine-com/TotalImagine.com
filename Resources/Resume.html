@@ -85,7 +85,7 @@
       /* matches @page margin visually on screen */
     }
 
-    @media (max-width: 900px) {
+    @media screen and (max-width: 900px) {
       .content {
         grid-template-columns: 1fr;
         padding: 24px;
@@ -216,6 +216,47 @@
     .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
       font-size: 9.5pt;
+    }
+    /* ---------- Print overrides (keep last so they win the cascade) ---------- */
+    @media print {
+
+      html,
+      body {
+        height: auto;
+        background: #fff;
+      }
+
+      .wrap {
+        display: block;
+        min-height: 0;
+        padding: 0;
+      }
+
+      .sheet {
+        width: auto;
+        max-width: none;
+        box-shadow: none;
+      }
+
+      .content {
+        padding: 0;
+      }
+
+      .header {
+        padding-top: 0;
+      }
+
+      .item {
+        break-inside: avoid;
+      }
+
+      .row {
+        row-gap: 2px;
+      }
+
+      .contact a {
+        border-bottom: none;
+      }
     }
   </style>
 </head>
