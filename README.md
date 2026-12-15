@@ -249,7 +249,7 @@ Procedural Generation:
 * <a href="https://youtube.com/@ChaojianZhang"><i class="fa-brands fa-youtube"></i> YouTube (Personal)</a>: Tech talks, game videos, random projects. <br/>
 * <a href="https://www.youtube.com/@emily_james"><i class="fa-brands fa-youtube"></i> Emily & James</a>: 💕. <br/>
 * <a href="https://charles-zhang.itch.io/"> Itch.io</a>: Provides downloads of functional programs.
-* <a href="./Resources/Resume.html"> Resume</a>: Professional resume.
+* <a href="./Resources/Resume.html"> Resume</a>: Professional resume (<a href="./Resources/Resume.pdf">PDF</a>).
 
 🌌Portal - Organization 9: <a href="http://reports.org9.totalimagine.com/">Reports</a>
 
@@ -271,6 +271,7 @@ Procedural Generation:
 * 20250724: (Front Page) Fix broken links.
 * 20250823: (Front Page) Integrate [Methodox Chat Gateway](https://chat-gateway.methodox.io/) AI chatbot.
 * 20250926: (Front Page) Add link to [Professional Resume](./Resources/Resume.html).
+* 20261215: (Front Page) Add [PDF version](./Resources/Resume.pdf) of the resume.
 
 Discuss this website [here](https://github.com/TotalImagine-com/TotalImagine.com/discussions).
 
