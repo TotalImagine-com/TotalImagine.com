@@ -1,0 +1,132 @@
+% Charles Zhang's resume, the LaTeX version of Resume.html. The words are the same in both; change them together.
+%
+% To make Resume_LaTeX.pdf: mtex -fetch Resume_LaTeX.tex
+% mtex is the command line of the Methodox LaTeX Engine; pdfLaTeX with the same packages makes the same page.
+
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[default,scale=0.95]{opensans}   % stands for Segoe UI, which is not free
+\usepackage[varqu,scaled=1.1]{inconsolata}  % and this for Consolas
+\usepackage[letterpaper,margin=0.6in]{geometry}
+\usepackage{xcolor,enumitem,etoolbox,letterspace,fontawesome5}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,pdftitle={Charles Zhang --- Resume},pdfauthor={Charles Zhang},pdflang={en}]{hyperref}
+
+% ---------- Look: the variables of Resume.html ----------
+\definecolor{ink}{HTML}{111111}
+\definecolor{muted}{HTML}{666666}
+\definecolor{rule}{HTML}{DDDDDD}
+\definecolor{accent}{HTML}{1F4F8F}
+
+\newcommand{\body}{\fontsize{10bp}{13.5bp}\selectfont}
+\renewcommand{\small}{\fontsize{9bp}{12.2bp}\selectfont}
+\newlength{\rail}\setlength{\rail}{2.5in}   % the left column
+\newlength{\gap}\setlength{\gap}{15bp}      % and the space to the right one
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\frenchspacing
+\hyphenpenalty=10000
+\setlength{\topskip}{0pt}
+\setlist[itemize]{leftmargin=12bp,labelwidth=12bp,labelsep=0pt,align=left,topsep=4bp,partopsep=0pt,itemsep=2.25bp,parsep=0pt,label=\raisebox{-.24em}{\scalebox{1.6}{\textbullet}}}
+
+% What the icons say when the text is copied or read by a program: the emoji of Resume.html.
+\pdfglyphtounicode{phone-alt}{1F4DE}
+\pdfglyphtounicode{envelope}{1F4E7}
+\pdfglyphtounicode{linkedin}{1F4BC}
+\pdfglyphtounicode{home}{1F3E0}
+
+% ---------- Parts of a resume ----------
+\newcommand{\quiet}[1]{{\small\color{muted}#1\par}}
+\newcommand{\hairline}{{\color{rule}\hrule height 0.75bp}\vspace{4.7bp}}
+\newcommand{\topic}[1]{\par\vspace{13.5bp}{\fontsize{11.5bp}{15.5bp}\selectfont\bfseries\color{accent}\textls[20]{\MakeUppercase{#1}}\par}\vspace{5.4bp}}
+
+% \entry{what}{when}: on one line when they fit there, and the second under the first when they do not.
+% \piece{what}{about}: always one under the other.
+\newcommand{\what}[1]{\fontsize{10.5bp}{15.5bp}\selectfont{\bfseries#1}}
+\newcommand{\entry}[2]{{\what{#1}\hskip9bp plus 1fill\mbox{\small\color{muted}#2}\par}}
+\newcommand{\piece}[2]{{\what{#1}\par}\vspace{2.5bp}\quiet{#2}}
+
+\newcommand{\contact}[3]{\makebox[14bp][l]{\color{accent}#1}\ifblank{#2}{#3}{\href{#2}{#3}}\par}
+\newcommand{\site}[2]{#1: \href{https://#2}{\texttt{#2}}\par}
+
+% \chips{a, b, c}: each in a box, and the boxes in lines with the same space between them both ways.
+\newtcbox{\chip}{on line,colback=white,colframe=rule,boxrule=0.75bp,arc=4.5bp,boxsep=0pt,left=5.25bp,right=5.25bp,top=2.3bp,bottom=2.3bp,fontupper=\small\strut}
+\newcommand{\chips}[1]{{\renewcommand{\do}[1]{\chip{##1}\hskip4.5bp}\lineskiplimit=\maxdimen\lineskip=4.5bp\docsvlist{#1}\par}}
+
+\begin{document}\body\color{ink}\raggedright
+\begin{minipage}[t]{\rail}\raggedright
+  \vspace{7.3bp}
+  {\fontsize{20bp}{27bp}\selectfont\bfseries Charles Zhang\par}
+  \vspace{4bp}
+  {\fontseries{sb}\selectfont\color{muted}Founder · Generalist Programmer\par}
+  \vspace{6.7bp}
+  {\small\setlength{\parskip}{7.4bp}
+    \contact{\faPhone*}{tel:+16473826850}{647-382-6850}
+    \contact{\faEnvelope}{mailto:charles@totalimagine.com}{charles@totalimagine.com}
+    \contact{\faLinkedin}{https://www.linkedin.com/in/chaojianzhang}{linkedin.com/in/chaojianzhang}
+    \contact{\faHome}{}{Toronto, ON}}
+  \vspace{11.5bp}
+  \hairline
+
+  \topic{Overview}
+  Founder and hands-on engineer building \textbf{Divooka}, a visual computing platform that fuses traditional code with visual programming for faster application development. 14+ years of programming across .NET, desktop, and real-time graphics; strong in solution architecture, automation, and developer tooling.
+
+  \topic{Skills}
+  \chips{C\#, C/C++, Python, JavaScript/TypeScript, .NET / WPF, ASP.NET Core, React, OpenGL/SFML, Node.js, SQLite, Power BI, Excel automation, Git/GitHub}
+
+  \topic{Online}
+  {\small
+    \site{GitHub}{github.com/chaojian-zhang}
+    \site{Itch.io}{charles-zhang.itch.io}
+    \site{Methodox}{methodox.io}}
+
+  \topic{Education}
+  \piece{BASc, Computer Engineering}{University of Toronto · 2013–2021}
+\end{minipage}\hspace{\gap}%
+\begin{minipage}[t]{\dimexpr\textwidth-\rail-\gap}\raggedright
+  \vspace{4.5bp}
+  \topic{Experience}
+
+  \entry{Founder \& CEO · Methodox Technologies, Inc.}{Jul 2024 – Present · Toronto, ON}
+  \quiet{Divooka — general-purpose visual computing system}
+  \begin{itemize}
+    \item \textbf{Product leadership:} Own end-to-end design and development of Divooka to deliver a seamless, flexible visual+code experience for faster app development.
+    \item \textbf{Go-to-market \& partnerships:} Drive adoption with developers, educators, and businesses; cultivate integrations where visual programming accelerates workflows.
+    \item \textbf{Company building:} Guide strategy, fundraising, hiring, and execution—\allowbreak keeping Methodox at the forefront of visual computing innovation.
+  \end{itemize}
+
+  \vspace{3bp}
+  \entry{Investment Analyst · Ontario Teachers’ Pension Plan}{Jun 2022 – Jun 2024 · Toronto, ON}
+  \begin{itemize}
+    \item Generated insights to strengthen the investment risk framework and decision support.
+    \item Built an automation framework and internal tooling to boost risk analytics productivity.
+    \item Led AI experimentation within the team and delivered training for colleagues.
+    \item Provided programming support and enablement across analytics workflows.
+  \end{itemize}
+
+  \vspace{3bp}
+  \entry{\color{muted}Earlier Experience (selected)}{2018–2021}
+  \begin{itemize}\small
+    \item \textbf{Generalist Programmer}, Blackbird Interactive — C++ MVC input/touch, responsive UI layouts, React tooling.
+    \item \textbf{Co-op, Risk}, Ontario Teachers’ — C\# “what-if” engine, ASP.NET Core risk portal, Excel add-ins.
+    \item \textbf{IT Contractor}, Baycrest — C++/SFML research app; data prep; device integration via COM.
+  \end{itemize}
+
+  \vspace{3bp}
+  \hairline
+
+  \topic{Projects}
+  \piece{Divooka — Visual Computing Platform}{Methodox Technologies · Visual + Code · Cross-domain}
+  \begin{itemize}
+    \item Bridges traditional programming with visual authoring to speed up development while preserving power and flexibility.
+  \end{itemize}
+
+  \vspace{3bp}
+  \piece{Somewhere — Tag-Based File Management (Windows)}{WPF · .NET Core · SQLite · SFML}
+  \begin{itemize}
+    \item Instant file retrieval with a tag-centric model; rebuilt UI rendering and data layer for scalability.
+  \end{itemize}
+\end{minipage}
+\end{document}
