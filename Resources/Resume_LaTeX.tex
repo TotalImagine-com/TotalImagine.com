@@ -8,7 +8,8 @@
 \usepackage[default,scale=0.95]{opensans}   % stands for Segoe UI, which is not free
 \usepackage[varqu,scaled=1.1]{inconsolata}  % and this for Consolas
 \usepackage[letterpaper,margin=0.6in]{geometry}
-\usepackage{xcolor,enumitem,etoolbox,letterspace,fontawesome5}
+\usepackage{xcolor,enumitem,etoolbox,letterspace,graphicx}
+\usepackage{hwemoji}                         % emoji as they are typed: Twemoji's drawings, CC BY 4.0
 \usepackage[most]{tcolorbox}
 \usepackage[hidelinks,pdftitle={Charles Zhang --- Resume},pdfauthor={Charles Zhang},pdflang={en}]{hyperref}
 
@@ -31,12 +32,6 @@
 \setlength{\topskip}{0pt}
 \setlist[itemize]{leftmargin=12bp,labelwidth=12bp,labelsep=0pt,align=left,topsep=4bp,partopsep=0pt,itemsep=2.25bp,parsep=0pt,label=\raisebox{-.24em}{\scalebox{1.6}{\textbullet}}}
 
-% What the icons say when the text is copied or read by a program: the emoji of Resume.html.
-\pdfglyphtounicode{phone-alt}{1F4DE}
-\pdfglyphtounicode{envelope}{1F4E7}
-\pdfglyphtounicode{linkedin}{1F4BC}
-\pdfglyphtounicode{home}{1F3E0}
-
 % ---------- Parts of a resume ----------
 \newcommand{\quiet}[1]{{\small\color{muted}#1\par}}
 \newcommand{\hairline}{{\color{rule}\hrule height 0.75bp}\vspace{4.7bp}}
@@ -48,7 +43,7 @@
 \newcommand{\entry}[2]{{\what{#1}\hskip9bp plus 1fill\mbox{\small\color{muted}#2}\par}}
 \newcommand{\piece}[2]{{\what{#1}\par}\vspace{2.5bp}\quiet{#2}}
 
-\newcommand{\contact}[3]{\makebox[14bp][l]{\color{accent}#1}\ifblank{#2}{#3}{\href{#2}{#3}}\par}
+\newcommand{\contact}[3]{\makebox[13bp][l]{\fontsize{12bp}{0bp}\selectfont\raisebox{-1.2bp}[0pt][0pt]{#1}}\ifblank{#2}{#3}{\href{#2}{#3}}\par}
 \newcommand{\site}[2]{#1: \href{https://#2}{\texttt{#2}}\par}
 
 % \chips{a, b, c}: each in a box, and the boxes in lines with the same space between them both ways.
@@ -63,10 +58,10 @@
   {\fontseries{sb}\selectfont\color{muted}Founder · Generalist Programmer\par}
   \vspace{6.7bp}
   {\small\setlength{\parskip}{7.4bp}
-    \contact{\faPhone*}{tel:+16473826850}{647-382-6850}
-    \contact{\faEnvelope}{mailto:charles@totalimagine.com}{charles@totalimagine.com}
-    \contact{\faLinkedin}{https://www.linkedin.com/in/chaojianzhang}{linkedin.com/in/chaojianzhang}
-    \contact{\faHome}{}{Toronto, ON}}
+    \contact{📞}{tel:+16473826850}{647-382-6850}
+    \contact{📧}{mailto:charles@totalimagine.com}{charles@totalimagine.com}
+    \contact{💼}{https://www.linkedin.com/in/chaojianzhang}{linkedin.com/in/chaojianzhang}
+    \contact{🏠}{}{Toronto, ON}}
   \vspace{11.5bp}
   \hairline
 
